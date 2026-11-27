@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Calculate G702/G703-style progress payments, change orders, stored materials, and retainage step-down in exact cents.">
+  <title>G702/G703 Retainage Calculator</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./demo.js"></script>
+</head>
+<body class="billing">
+  <header class="masthead">
+    <div class="shell">
+      <p class="eyebrow">Construction progress billing</p>
+      <h1>G702/G703 Retainage Calculator</h1>
+      <p>Reconcile your Schedule of Values and see what changes when installed work reaches 50% of the revised contract.</p>
+    </div>
+  </header>
+  <main class="shell workspace">
+    <form id="calculator" aria-label="Pay application inputs" novalidate>
+      <noscript><p>Enable JavaScript to calculate the payment.</p></noscript>
+      <div class="presets" aria-label="Example applications">
+        <button type="button" data-case="below">One cent below 50%</button>
+        <button type="button" data-case="threshold">Exactly 50%</button>
+      </div>
+      <fieldset>
+        <legend>Contract and prior billing</legend>
+        <div class="fields">
+          <label>Original contract ($)<input id="original" inputmode="decimal" required></label>
+          <label>Prior certificates ($)<input id="prior" inputmode="decimal" required></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Retainage policy</legend>
+        <div class="fields">
+          <label>Base work (%)<input id="work" inputmode="decimal" required></label>
+          <label>Base stored materials (%)<input id="stored" inputmode="decimal" required></label>
+          <label>Work at 50% (%)<input id="reduced-work" inputmode="decimal" required></label>
+          <label>Stored materials at 50% (%)<input id="reduced-stored" inputmode="decimal" required></label>
+        </div>
+        <label class="check"><input id="step-down" type="checkbox"> Apply reduced rates to cumulative amounts at 50%</label>
+      </fieldset>
+      <fieldset>
+        <legend>Schedule of Values</legend>
+        <p class="help">Enter prior and current installed work separately. Include only materials still in storage at this cutoff.</p>
+        <div id="lines" class="rows"></div>
+        <button type="button" data-add="lines">Add SOV line</button>
+      </fieldset>
+      <fieldset>
+        <legend>Change orders</legend>
+        <p class="help">Enter deductions as negative amounts. Approved changes revise the contract total.</p>
+        <div id="changes" class="rows"></div>
+        <button type="button" data-add="changes">Add change order</button>
+      </fieldset>
+      <button class="primary" type="submit">Calculate payment</button>
+    </form>
+    <section class="results" aria-labelledby="results-title">
+      <h2 id="results-title">Payment calculation</h2>
+      <p id="status" role="status">Loading the example application.</p>
+      <div id="report" hidden>
+        <p class="eyebrow">Current payment due</p>
+        <p id="due" class="hero-value"></p>
+        <dl id="totals" class="totals"></dl>
+        <h3>Line-item completion</h3>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Line-item completion details">
+          <table>
+            <thead><tr><th scope="col">SOV line</th><th scope="col">Work + stored</th><th scope="col">Billed</th><th scope="col">Retained</th><th scope="col">Remaining</th></tr></thead>
+            <tbody id="detail"></tbody>
+          </table>
+        </div>
+        <ul id="issues" class="issues" hidden></ul>
+      </div>
+    </section>
+  </main>
+  <footer class="shell">
+    <p>Companion tools</p>
+    <a href="https://payapp.shihaoeth.site/?utm_source=github_oss&amp;utm_medium=repo_pages&amp;utm_campaign=quality_wave_4">Progress billing</a>
+    <a href="https://changeorder.shihaoeth.site/?utm_source=github_oss&amp;utm_medium=repo_pages&amp;utm_campaign=quality_wave_4">Change orders</a>
+  </footer>
+  <template id="line-template">
+    <div class="row">
+      <div class="fields">
+        <label>Line ID<input name="id" required></label>
+        <label>Scheduled ($)<input name="scheduled" inputmode="decimal" required></label>
+        <label>Previous work ($)<input name="previous" inputmode="decimal" required></label>
+        <label>Current work ($)<input name="current" inputmode="decimal" required></label>
+        <label>Stored materials ($)<input name="materials" inputmode="decimal" required></label>
+      </div>
+      <button type="button" class="remove">Remove line</button>
+    </div>
+  </template>
+  <template id="change-template">
+    <div class="row">
+      <div class="fields">
+        <label>Change order ID<input name="id" required></label>
+        <label>Amount ($)<input name="amount" inputmode="decimal" required></label>
+        <label>Status<select name="status"><option value="approved">Approved</option><option value="pending">Pending</option><option value="rejected">Rejected</option></select></label>
+      </div>
+      <button type="button" class="remove">Remove change order</button>
+    </div>
+  </template>
+</body>
+</html>
