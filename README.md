@@ -53,7 +53,7 @@ Results include `totals`, calculated `lines`, applied `rates`, a `changeOrders` 
 
 Use Node.js 20 or later. Run `node --test` from the package root. For the demo, serve the `docs/` directory over HTTP or select it as the GitHub Pages source. When editing the engine, run `cp src/index.js docs/lib.js` to refresh the standalone demo module.
 
-[Progress billing](https://payapp.shihaoeth.site/?utm_source=github_oss&utm_medium=repo_pages&utm_campaign=quality_wave_4) · [Change orders](https://changeorder.shihaoeth.site/?utm_source=github_oss&utm_medium=repo_pages&utm_campaign=quality_wave_4)
+[Progress billing](https://payapp.anvildeck.com/?utm_source=github_oss&utm_medium=repo_pages&utm_campaign=quality_wave_4) · [Change orders](https://changeorder.anvildeck.com/?utm_source=github_oss&utm_medium=repo_pages&utm_campaign=quality_wave_4)
 
 ## License
 
